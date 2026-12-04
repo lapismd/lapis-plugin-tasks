@@ -346,3 +346,9 @@ Release version changes MUST refresh exact inactive audit graph bindings without
 renewing expired authorization or enabling a disabled proposal. The
 [0.4.0 binding receipt](../../../records/2026-11-25-background-release-bindings.md)
 retains the original failure and exact retry.
+
+## Packaged agent skill
+
+The registry archive and npm package include the `lapis-tasks` skill.
+The manifest declares `dist/skills/lapis-tasks` through `agentSkills`. Both release paths stage the same source file at that package-relative path.
+The host discovers the skill through the vault's enabled plugin installation.

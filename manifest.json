@@ -143,6 +143,12 @@
             "frontmatterFields": []
           }
         }
+      ],
+      "agentSkills": [
+        {
+          "name": "lapis-tasks",
+          "directory": "dist/skills/lapis-tasks"
+        }
       ]
     }
   }

@@ -52,6 +52,13 @@ async function fixture() {
     join(root, "runtime/app.css"),
     ".plugin { color: inherit }\n",
   );
+  for (const { directory } of manifest.lapis.contributes.agentSkills) {
+    const path = join(directory.slice("dist/".length), "SKILL.md");
+    await mkdir(join(root, directory.slice("dist/".length)), {
+      recursive: true,
+    });
+    await writeFile(join(root, path), await readFile(path));
+  }
   const request = await prepareRegistryRelease({
     root,
     inputDir: join(root, "runtime"),
@@ -141,6 +148,9 @@ test("archive reproduction is byte-identical and contains exactly its sorted sig
     ...envelope.signed.files.map((file) => file.path),
   ]);
   expect(envelope.signed.source.commit).toBe("a".repeat(40));
+  expect(files.get("dist/skills/lapis-tasks/SKILL.md")).toEqual(
+    await readFile("skills/lapis-tasks/SKILL.md"),
+  );
   await signRegistryRelease({
     root: f.root,
     privateKeyFile: f.keyFile,
