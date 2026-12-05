@@ -515,3 +515,7 @@ DOMPurify, glob, minimatch, cross-spawn and ws. Full and production audits
 pass with no findings. The source-owned audit policy and its historical
 approval records are preserved. The Node 24 version recipe binds the exact
 refreshed workspace policy while retaining the existing Changesets runtime.
+
+The native Tasks operation adapter shares the runtime chapter mapping for
+Cargo and provider changes. The provider is private and carries no independent
+package publication authority.
