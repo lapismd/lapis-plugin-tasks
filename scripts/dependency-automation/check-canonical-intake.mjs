@@ -1,3 +1,4 @@
+import { checkWorkspaceIntake } from "./check-workspace-intake.mjs";
 import { readFileSync, realpathSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as equal } from "node:util";
@@ -72,8 +73,7 @@ function verifySupplementaryTransforms({
           `Core \`${previous.version}\``,
           `Core \`^${previous.version}\``,
         ].filter((coordinate) => expected.includes(coordinate));
-        if (matches.length !== 1)
-          fail(`stale supplementary baseline: ${path}`);
+        if (matches.length !== 1) fail(`stale supplementary baseline: ${path}`);
         [from] = matches;
         to = `Core \`${candidate.version}\``;
       } else if (field === "governanceDevelopmentVersion") {
@@ -316,6 +316,11 @@ export function verifyTasksCanonicalIntake({
   return facts;
 }
 export function checkTasksCanonicalIntake(root = process.cwd()) {
+  if (
+    JSON.parse(readFileSync(resolve(root, policyPath), "utf8"))
+      .schemaVersion === 2
+  )
+    return checkWorkspaceIntake(root);
   const read = (path) => {
     const target = resolve(root, path);
     if (realpathSync(target) !== target) fail("non-regular source path");
@@ -393,5 +398,5 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   checkTasksCanonicalIntake();
-  console.log("Tasks Core canonical intake matches actual source facts.");
+  console.log("Tasks canonical intake matches actual source facts.");
 }
