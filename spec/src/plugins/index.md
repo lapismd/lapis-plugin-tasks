@@ -27,7 +27,7 @@ contracts and every normal validation and publication gate remain independent.
   "importers": {
     ".": {
       "specifier": "0.13.7",
-      "version": "0.13.7(svelte@5.56.10)(tailwindcss@4.1.12)"
+      "version": "0.13.7(svelte@5.56.10)(tailwindcss@4.3.5)"
     }
   },
   "policySha256": "d36b49de0dfaee07e8ef1c245dd263b5f0065ccc7b085aa2d311a1c21a2fd460"
