@@ -4111,7 +4111,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-core"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=4ed724d86fa2de364535e1b76bc378d11a7243a1#4ed724d86fa2de364535e1b76bc378d11a7243a1"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4162,7 +4162,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-protocol"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=4ed724d86fa2de364535e1b76bc378d11a7243a1#4ed724d86fa2de364535e1b76bc378d11a7243a1"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "indexmap",
  "inventory",
@@ -4188,7 +4188,7 @@ dependencies = [
 [[package]]
 name = "lapis-plugin-jobs"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=4ed724d86fa2de364535e1b76bc378d11a7243a1#4ed724d86fa2de364535e1b76bc378d11a7243a1"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "chrono",
  "chrono-tz",

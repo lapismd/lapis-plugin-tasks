@@ -398,5 +398,7 @@ No recovery action is inferred from a missing response.
 Native Task editing handoff follows [LN-TASK-097](runtime/native-coordination.md#ln-task-097); the existing App registry owns editor protection around native admission.
 
 The native Tasks operation adapter and its Desktop host use the same pinned
-Core and Protocol instances. The installation gate and conditional write
-checks remain owned by shared Core.
+Core and Protocol instances. The adapter pins the merged Server revision
+`7db238e675688a26797ff870334e6bf38f8ea87f`, which contains the same source tree
+as the qualified candidate. Shared Core owns installation admission and
+conditional write checks.
