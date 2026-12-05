@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import YAML from "yaml";
 const read = (path) =>
   readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -9,7 +8,6 @@ const proposal = JSON.parse(
 );
 const active = JSON.parse(read(".github/development-audit.json"));
 const workflow = YAML.parse(read(".github/workflows/ci.yml"));
-const hash = (value) => createHash("sha256").update(value).digest("hex");
 const pin = "63e64958e9b271d36feba06a162ee02b079a3206";
 
 describe("exact disabled development HIGH proposal", () => {
@@ -44,13 +42,14 @@ describe("exact disabled development HIGH proposal", () => {
       ).toBeLessThanOrEqual(48 * 60 * 60 * 1000);
     }
   });
-  it("binds actual manifest, lock and workspace without changing them", () => {
-    for (const [path, field] of [
-      ["package.json", "manifestSha256"],
-      ["pnpm-lock.yaml", "lockSha256"],
-      ["pnpm-workspace.yaml", "workspaceSha256"],
-    ])
-      expect(proposal.bindings[field]).toBe(hash(read(path)));
+  it("retains the disabled proposal's historical source and workspace evidence", () => {
+    const record = read("spec/records/2026-11-18-development-high-proposal.md");
+    expect(record).toContain(
+      `Dependency source: \`${proposal.bindings.sourceSha}\``,
+    );
+    expect(record).toContain(
+      `Workspace SHA256: \`${proposal.bindings.workspaceSha256}\``,
+    );
     expect(proposal.bindings.sourceSha).toBe(
       "a86b18bde00a8cb744518ad65d46d4fa87da8ecb",
     );

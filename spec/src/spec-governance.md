@@ -77,6 +77,9 @@ Version PRs MUST refresh the SHA-256 of the versioned package manifest in
 the disabled HIGH proposal, audit policy, blocked collector receipt, and
 proposal record in the same change. This binding refresh MUST NOT renew or
 broaden the expired approval.
+The disabled proposal records the historical audited dependency graph. Fresh
+dependency repair is governed by the current raw audits and does not rebind
+that expired approval.
 Changesets MUST NOT create
 GitHub releases directly; the separate existing qualified publisher retains its
 OIDC, signatures, provenance, registry verification and workflow credentials.
@@ -502,3 +505,9 @@ the disabled proposal, expired decision and negative fixture. Original authority
 approval dates, expiry and source identity remain fixed; no authorization is
 renewed. The [release binding receipt](../records/2026-11-25-background-release-bindings.md)
 retains the original exact failure and retry evidence.
+
+The Tasks development graph resolves the patched Tailwind 4.3.5 cohort,
+DOMPurify, glob, minimatch, cross-spawn and ws. Full and production audits
+pass with no findings. The source-owned audit policy and its historical
+approval records are preserved. The Node 24 version recipe binds the exact
+refreshed workspace policy while retaining the existing Changesets runtime.

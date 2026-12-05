@@ -1,5 +1,8 @@
 # Tasks plugin
 
+Tasks development builds use the patched Tailwind 4.3.5 cohort. The published
+Tasks runtime and public peer ranges are unchanged.
+
 Publication-only Sigstore integration uses the already-locked public signing
 and bundle SDKs. The published 0.2.1 runtime and manifest identity remain
 unchanged by private publication-readiness work. Imported signing-helper bytes join the source-owned version
