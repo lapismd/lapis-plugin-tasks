@@ -10,7 +10,18 @@
   "documentationUrl": "https://github.com/lapismd/lapis-plugin-tasks#readme",
   "appearance": {
     "icon": "list-checks",
-    "accent": "#8B5CF6"
+    "accent": "#8B5CF6",
+    "logo": {
+      "alt": "Calendar with a checked task",
+      "images": {
+        "light": {
+          "path": "registry-assets/icon-light.png"
+        },
+        "dark": {
+          "path": "registry-assets/icon-dark.png"
+        }
+      }
+    }
   },
   "media": {
     "banner": {
