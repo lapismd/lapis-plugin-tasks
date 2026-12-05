@@ -93,7 +93,7 @@ export default defineConfig(tableRequirements(), {
           chapters: ["spec/src/spec-governance.md"],
         },
         {
-          pattern: "^crates/lapis-task-services/",
+          pattern: "^crates/lapis-task-(?:services|operations)/",
           chapters: ["spec/src/plugins/tasks/runtime.md"],
         },
         {
