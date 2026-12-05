@@ -41,14 +41,14 @@ catalog-only state.
 
 The canonical controls are:
 
-| Control   | Task effect                                                         |
-| --------- | ------------------------------------------------------------------- |
-| Status    | Opens, completes, or cancels the Task and maintains completion time |
-| Deadline  | Sets or clears `task.deadline`                                      |
-| Plan date | Sets or clears `task.plan.date`                                     |
-| Plan time | Sets `task.plan.at` to a day part or valid local `HH:mm` value      |
-| List      | Moves the structural Task link to the selected Task List            |
-| Repeat    | Sets or clears the complete rolling `task.repeat` object            |
+| Control | Task effect |
+| --- | --- |
+| Status | Opens, completes, or cancels the Task and maintains completion time |
+| Deadline | Sets or clears `task.deadline` |
+| Plan date | Sets or clears `task.plan.date` |
+| Plan time | Sets `task.plan.at` to a day part or valid local `HH:mm` value |
+| List | Moves the structural Task link to the selected Task List |
+| Repeat | Sets or clears the complete rolling `task.repeat` object |
 
 Priority is retained only by catalog compatibility adapters. Changing it may
 update an `ApplicationTask`, but it does not create a priority field in the
