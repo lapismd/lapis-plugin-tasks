@@ -1,5 +1,9 @@
 # Specification Governance
 
+The Tasks release includes its declared agent skill in the npm artifact
+and signed registry payload. The registry reproduction test compares the
+packaged skill bytes with the owning source.
+
 The native operation adapter is mapped to the owning Tasks runtime chapter.
 Its generated catalog/manifest drift check and provider tests have registered
 Docker validation lanes. Server owns hosted operation acceptance separately. LN-TASK-100/101 uses a separate self-contained headless bundle entry; signed release preparation includes it and rejects imports or oversized handler output, while native-engine acceptance remains separate from browser rendering.
