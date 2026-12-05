@@ -13,10 +13,7 @@ const fixture = JSON.parse(
   ),
 );
 const policyBytes = readFileSync(
-  new URL(
-    "../../.github/dependency-automation/canonical-intake.json",
-    import.meta.url,
-  ),
+  new URL("../fixtures/core-intake-policy.json", import.meta.url),
   "utf8",
 );
 const chapters = JSON.parse(policyBytes).chapters;
@@ -64,12 +61,9 @@ function supplementary(files, baseline = false) {
         null,
         2,
       ) + "\n",
-    "spec/records/2026-11-18-development-high-proposal.md":
-      `Source ${stable.sourceSha}\nManifest ${bindings.manifestSha256}\nLock ${bindings.lockSha256}\nWorkspace ${bindings.workspaceSha256}\n`,
-    "spec/src/plugins/tasks/index.md":
-      `Public Core ^0.13.2 remains supported. Catalog development uses Core \`${baseline ? "^" : ""}${bindings.version}\`.\n`,
-    "spec/src/spec-governance.md":
-      `Core${bindings.version}, runtime versions remain unchanged.\n`,
+    "spec/records/2026-11-18-development-high-proposal.md": `Source ${stable.sourceSha}\nManifest ${bindings.manifestSha256}\nLock ${bindings.lockSha256}\nWorkspace ${bindings.workspaceSha256}\n`,
+    "spec/src/plugins/tasks/index.md": `Public Core ^0.13.2 remains supported. Catalog development uses Core \`${baseline ? "^" : ""}${bindings.version}\`.\n`,
+    "spec/src/spec-governance.md": `Core${bindings.version}, runtime versions remain unchanged.\n`,
   };
 }
 function input() {
