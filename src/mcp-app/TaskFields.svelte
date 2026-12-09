@@ -112,7 +112,10 @@
     <TaskDetailExtras {task} snapshotComments={selected.task.task.comments} />
   {/snippet}
   {#snippet documentBody()}
-    <ScrollArea.Root aria-label="Task properties and notes">
+    <ScrollArea.Root
+      class="task-sidebar-detail__scroll"
+      aria-label="Task properties and notes"
+    >
       <div class="task-sidebar-detail__scroll-content">
         <div
           class="mira"

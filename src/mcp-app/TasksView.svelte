@@ -61,6 +61,7 @@
   });
   let tools = $state.raw<string[]>([]);
   let canCall = $state(false);
+  let hostReady = $state(false);
   let busy = $state(true);
   let readingTask = $state(false);
   let prompt = $state(false);
@@ -87,6 +88,7 @@
       },
       ready(available) {
         canCall = available;
+        hostReady = true;
       },
       failed(message) {
         error = message;
@@ -413,6 +415,12 @@
 <main class="tasks-app">
   {#if notice}<p class="message" role="status">{notice}</p>{/if}
   {#if error}<p class="message" role="alert">{error}</p>{/if}
+  {#if hostReady && !canCall}
+    <p class="message" role="status">
+      This host cannot run task actions, so the list is read-only. Open Lapis
+      Tasks to complete or edit tasks.
+    </p>
+  {/if}
   {#if selectedPath && !uncertain && (stale || (details && !selected)) && canCall && !busy}
     <Button size="sm" variant="outline" onclick={() => select(selectedPath)}
       >Reload saved task</Button
@@ -581,6 +589,13 @@
     --ui-column-canvas-background: var(--mcp-canvas);
     --ui-column-canvas-column-background: var(--mcp-canvas);
     block-size: 32rem;
+  }
+
+  /* Narrow hosts stack the chrome of a task; give its notes room to scroll. */
+  @media (max-width: 640px) {
+    .tasks-app :global(.tasks-canvas) {
+      block-size: 42rem;
+    }
   }
 
   .tasks-app :global(.task-detail-column[data-ui-part="column"]) {
