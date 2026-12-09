@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { savedTask, sidebarTask } from "./task-data";
+import {
+  listedTaskDetail,
+  savedTask,
+  sidebarTask,
+  type ListedTask,
+} from "./task-data";
 
 describe("Tasks MCP detail", () => {
   it.each([
@@ -28,5 +33,45 @@ describe("Tasks MCP detail", () => {
       planDate: "2026-08-22",
       planAt: "09:00",
     });
+  });
+});
+
+describe("Read-only Tasks MCP detail", () => {
+  const row: ListedTask = {
+    kind: "task",
+    documentId: "doc-1",
+    documentPath: "Tasks/Example.md",
+    title: "Example",
+    status: "open",
+    deadline: "2026-12-18",
+    priority: "high",
+    planDate: "2026-12-09",
+    planKind: "time",
+    planTime: "13:00",
+  };
+
+  it("builds a detail from the listed row without a saved read", () => {
+    const detail = listedTaskDetail(row);
+    expect(savedTask.safeParse(detail).success).toBe(true);
+    expect(detail.snapshot.path).toBe("Tasks/Example.md");
+    expect(sidebarTask(detail)).toMatchObject({
+      title: "Example",
+      status: "open",
+      deadline: "2026-12-18",
+      priority: "high",
+      planDate: "2026-12-09",
+      planAt: "13:00",
+      notes: "",
+    });
+  });
+
+  it("omits the plan when the row has none", () => {
+    const detail = listedTaskDetail({
+      ...row,
+      planDate: null,
+      planKind: null,
+      planTime: null,
+    });
+    expect(sidebarTask(detail).planDate).toBeUndefined();
   });
 });

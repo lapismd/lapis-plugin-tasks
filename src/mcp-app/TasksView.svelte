@@ -22,6 +22,7 @@
     completionResult,
     editableTaskMetadata,
     invocationId,
+    listedTaskDetail,
     listInput,
     listResult,
     localDate,
@@ -122,10 +123,20 @@
   }
 
   async function select(path: string) {
-    if (busy || uncertain || !listArgs || !canCall) return;
+    if (busy || uncertain || !listArgs) return;
     selectedPath = path;
     if (details === "column" && canvas.pathAt(0) !== path)
       canvas.select(0, path);
+    error = "";
+    notice = "";
+    if (!canCall) {
+      // Without host tool calls the saved task cannot be read. Show what the
+      // list knows, read-only; writes stay gated by canUse.
+      const row = list?.items.find((item) => item.documentPath === path);
+      selected = row ? listedTaskDetail(row) : undefined;
+      stale = false;
+      return;
+    }
     selected = undefined;
     readingTask = true;
     busy = true;
@@ -169,8 +180,7 @@
 
   function requestDetails(path: string, presentation: "inline" | "column") {
     const movingWhileReading = readingTask && selectedPath === path;
-    if ((busy && !movingWhileReading) || prompt || uncertain || !canCall)
-      return;
+    if ((busy && !movingWhileReading) || prompt || uncertain) return;
     if (details === presentation && selectedPath === path) {
       closeDetails();
       return;
@@ -182,7 +192,7 @@
   }
 
   function selectRow(path: string) {
-    if (busy || prompt || uncertain || !canCall) return;
+    if (busy || prompt || uncertain) return;
     if (details === "column" && selectedPath !== path) void select(path);
     else if (!details) selectedPath = path;
   }
@@ -491,6 +501,11 @@
                       {:else if busy}
                         <p role="status">Reading task…</p>
                       {/if}
+                      {#if inlineTask && !canCall}
+                        <p class="host-note">
+                          Notes and checklist are unavailable in this host.
+                        </p>
+                      {/if}
                     {/snippet}
                     <ApplicationPlannerTaskRow
                       task={inlineTask
@@ -559,7 +574,8 @@
       {#if selected?.snapshot.path === selectedPath}
         <TaskFields
           {selected}
-          disabled={busy || stale || Boolean(uncertain)}
+          disabled={busy || stale || Boolean(uncertain) || !canCall}
+          readOnlyHost={!canCall}
           {canUse}
           {write}
           {complete}
@@ -606,6 +622,12 @@
 
   .task-list {
     padding: 0.5rem 1rem;
+  }
+
+  .host-note {
+    margin: 0.25rem 0 0;
+    color: var(--ui-tasks-muted, GrayText);
+    font-size: 0.85rem;
   }
 
   .tasks-app > :global(.message) {
