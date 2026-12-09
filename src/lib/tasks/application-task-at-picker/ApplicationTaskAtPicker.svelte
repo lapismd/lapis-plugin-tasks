@@ -98,6 +98,7 @@
       id={pickerId}
       align="start"
       sideOffset={6}
+      collisionPadding={12}
       class="task-at-picker__panel"
       role="dialog"
       aria-label="Choose planner day part"

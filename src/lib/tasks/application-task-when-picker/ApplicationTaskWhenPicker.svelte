@@ -265,6 +265,7 @@
       id={pickerId}
       align="start"
       sideOffset={6}
+      collisionPadding={12}
       class="task-when-picker__panel"
       role="dialog"
       aria-label={panelAriaLabel}

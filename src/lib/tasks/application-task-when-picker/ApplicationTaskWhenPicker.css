@@ -432,7 +432,7 @@
 
 .task-when-picker__panel {
   z-index: 1400;
-  width: min(17rem, calc(100vw - 1rem));
+  width: min(17rem, calc(100vw - 1.5rem));
   --ui-popover-gap: 0;
   --ui-popover-padding: 0;
   border: 1px solid var(--kanban-border, var(--border));
