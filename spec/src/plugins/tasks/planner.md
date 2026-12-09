@@ -414,3 +414,9 @@ actions outside the host’s grant. The Tasks MCP App uses the native planner
 row, sidebar detail and Column Canvas. Double-click expands the native preview row
 with saved notes and its permission-scoped metadata footer.
 The details button opens it in the right column.
+When the host does not advertise server tools, the MCP view stays read-only but
+still opens details from the listed row fields, shows a status note instead of
+dead controls, and marks notes and checklist as unavailable. The detail body
+scrolls inside the sidebar, task pickers keep a viewport margin through
+collision padding, and a planner checklist-progress footer aligns with the
+sub-task section on phone widths.

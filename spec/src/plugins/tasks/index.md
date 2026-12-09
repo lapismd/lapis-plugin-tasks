@@ -321,7 +321,7 @@ manifest beside the single-file Tasks UI declares its provider, list operation,
 resource URI and exact tool dependencies. The UI uses AppBridge and preserves
 saved-version checks and journaled completion. No browser network permission is
 needed to load the inline resource. The embedded planner uses a 32rem canvas
-and insets the task list from the column edges. The native sidebar supplies
+and insets the task list from the column edges. Below 640px the canvas is 42rem tall so the list and detail scroll rather than clip. The native sidebar supplies
 the only frame around the right-column details. Inline details use the planner
 row’s expanded notes and metadata surface. A pointer press or focus move
 outside the expanded row dismisses it, while its popovers and dialogs keep it
