@@ -42,8 +42,9 @@
 
 .task-checklist-progress[data-layout="planner"] {
   box-sizing: border-box;
-  margin: 0.45rem -0.5rem -0.5rem;
-  padding-left: 2.95rem;
+  /* Follow the planner row's inline padding so narrow rows stay aligned. */
+  margin: 0.45rem calc(-1 * var(--task-row-inline-padding, 0.5rem)) -0.5rem;
+  padding-left: calc(2.45rem + var(--task-row-inline-padding, 0.5rem));
   border-bottom-right-radius: 0.45rem;
   border-bottom-left-radius: 0.45rem;
 }
