@@ -168,6 +168,7 @@
 			style="--ui-popover-width: min(24rem, calc(100vw - 2rem))"
 			align="start"
 			sideOffset={6}
+			collisionPadding={12}
 			role="dialog"
 			aria-label="Select task list"
 			data-task-area-picker

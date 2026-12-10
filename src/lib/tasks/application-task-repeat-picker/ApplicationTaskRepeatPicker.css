@@ -113,7 +113,7 @@
   --ui-command-view-item-selected-foreground: var(--ui-form-foreground, var(--foreground));
   z-index: 1400;
   width: 22rem;
-  max-width: calc(100vw - 1rem);
+  max-width: calc(100vw - 1.5rem);
   --ui-popover-gap: 0;
   --ui-popover-padding: 0;
   --ui-command-view-list-max-height: 12.5rem;

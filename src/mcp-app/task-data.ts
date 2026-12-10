@@ -131,6 +131,39 @@ export const allowedTools = z.array(z.string());
 export type ListedTask = z.infer<typeof row>;
 export type SavedTask = z.infer<typeof savedTask>;
 
+/**
+ * A read-only detail built from a listed row. Hosts that cannot proxy tool
+ * calls cannot read the saved task, so this carries only what the list knows.
+ * Its empty version never authorizes a write.
+ */
+export function listedTaskDetail(row: ListedTask): SavedTask {
+  return {
+    snapshot: { path: row.documentPath, version: "" },
+    task: {
+      id: row.documentId,
+      path: row.documentPath,
+      title: row.title,
+      kind: "task",
+      tags: [],
+      body: "",
+      checklist: [],
+      task: {
+        status: row.status,
+        deadline: row.deadline,
+        priority: row.priority,
+        comments: [],
+        plan: row.planDate
+          ? {
+              date: row.planDate,
+              at: row.planKind ?? "anytime",
+              time: row.planTime,
+            }
+          : undefined,
+      },
+    },
+  };
+}
+
 export function plannerTask(
   task: ListedTask,
 ): ComponentProps<typeof ApplicationPlannerTaskRow>["task"] {

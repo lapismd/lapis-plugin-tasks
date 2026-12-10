@@ -21,6 +21,7 @@
   let {
     selected,
     disabled,
+    readOnlyHost = false,
     canUse,
     write,
     onMetadataChange,
@@ -29,6 +30,8 @@
   }: {
     selected: SavedTask;
     disabled: boolean;
+    /** The host cannot run tools, so notes and checklist were not read. */
+    readOnlyHost?: boolean;
     canUse: (name: string) => boolean;
     write: (name: string, fields: Record<string, unknown>) => Promise<void>;
     onMetadataChange: (patch: DetailPatch) => void;
@@ -112,7 +115,10 @@
     <TaskDetailExtras {task} snapshotComments={selected.task.task.comments} />
   {/snippet}
   {#snippet documentBody()}
-    <ScrollArea.Root aria-label="Task properties and notes">
+    <ScrollArea.Root
+      class="task-sidebar-detail__scroll"
+      aria-label="Task properties and notes"
+    >
       <div class="task-sidebar-detail__scroll-content">
         <div
           class="mira"
@@ -123,8 +129,20 @@
         </div>
         {#if task.notes.trim()}
           <ReferenceMarkdownPreview value={task.notes} compact />
+        {:else if readOnlyHost}
+          <p class="host-note">
+            Notes and checklist are unavailable in this host.
+          </p>
         {/if}
       </div>
     </ScrollArea.Root>
   {/snippet}
 </ApplicationTaskSidebarDetail>
+
+<style>
+  .host-note {
+    margin: 0;
+    color: var(--ui-tasks-muted, GrayText);
+    font-size: 0.85rem;
+  }
+</style>

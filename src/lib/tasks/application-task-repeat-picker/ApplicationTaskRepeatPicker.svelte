@@ -485,6 +485,7 @@
       style="--ui-popover-width: 26rem"
       align="start"
       sideOffset={6}
+      collisionPadding={12}
       role="dialog"
       aria-label="Choose task recurrence"
       trapFocus={false}
