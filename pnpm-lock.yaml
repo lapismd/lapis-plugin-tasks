@@ -117,8 +117,8 @@ importers:
         specifier: ^0.6.15
         version: 0.6.15(5044d046a2a4139f44db36d8127fb750)
       '@lapis-notes/file-explorer':
-        specifier: ^0.2.8
-        version: 0.2.8(eb3c322b9b10d09df4b43c4587e21acb)
+        specifier: ^0.2.14
+        version: 0.2.14(eb3c322b9b10d09df4b43c4587e21acb)
       '@lapis-notes/markdown':
         specifier: ^0.3.2
         version: 0.3.3(@codemirror/autocomplete@6.20.4)(@codemirror/commands@6.11.1)(@codemirror/lang-markdown@6.5.2)(@codemirror/lang-yaml@6.1.3)(@codemirror/language-data@6.5.2)(@codemirror/language@6.13.1)(@codemirror/legacy-modes@6.5.5)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)(@internationalized/date@3.12.4)(@lapis-notes/api@0.6.15(5044d046a2a4139f44db36d8127fb750))(@lapis-notes/ui@0.2.8(@internationalized/date@3.12.4)(@lapismd/design-core@0.13.7(svelte@5.56.10)(tailwindcss@4.3.5))(svelte@5.56.10))(@lezer/common@1.5.5)(@lezer/highlight@1.2.5)(@lezer/lr@1.4.12)(@lezer/markdown@1.8.1)(svelte@5.56.10)(tailwindcss@4.3.5)(unified@11.0.5)
@@ -1098,6 +1098,31 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
+  '@lapis-notes/api@0.12.0':
+    resolution: {integrity: sha512-276x+vGGrU4nmFruVgg6YI7roGfdSeVKKHMacdmwh6r1oMEUBn51S7MTR0NYlljZlL2SKjzBc3leRqSBQOBOjA==}
+    peerDependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.1
+      '@codemirror/lang-markdown': 6.5.2
+      '@codemirror/lang-yaml': 6.1.3
+      '@codemirror/language': 6.13.1
+      '@codemirror/language-data': ^6.5.2
+      '@codemirror/legacy-modes': ^6.5.3
+      '@codemirror/lint': 6.9.7
+      '@codemirror/search': 6.7.2
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@dnd-kit/dom': ^0.4.0
+      '@dnd-kit/svelte': ^0.4.0
+      '@lapis-notes/ui': ^0.2.11
+      '@lapismd/design-core': 0.13.7
+      '@lapismd/mira': ~0.1.3 || ~0.2.0
+      '@lezer/highlight': 1.2.5
+      '@lezer/markdown': 1.8.1
+      i18next: ^25.3.0 || ^26.3.4
+      svelte: 5.56.10
+      svelte-sonner: ^1.0.5
+
   '@lapis-notes/api@0.6.15':
     resolution: {integrity: sha512-kVJAzIOnapeAfsPezb53ccAscQGe2RH49ebtaHGIsFMYk+dykeZ2Lp8ghIf8PXzENpWqLXfdtvguoPNtf969tw==}
     peerDependencies:
@@ -1123,8 +1148,8 @@ packages:
       svelte: 5.56.10
       svelte-sonner: ^1.0.5
 
-  '@lapis-notes/file-explorer@0.2.8':
-    resolution: {integrity: sha512-2nnIW+8O6oQs9PR1rLlQTXJX/2RU7+xGkkmfUDz7ERxEK6nnSEuy+mpTO4hnA0XKV1w1yH6hzz0ai7VOR5G8tQ==}
+  '@lapis-notes/file-explorer@0.2.14':
+    resolution: {integrity: sha512-3e+0JOfvU2sy4Wa/zUKesq/k/DFc5qNw05YiBFGMNXYo5z4Det30zoNyNP3P9FZoWy+MOp+aR/rusAEOJoodWw==}
     peerDependencies:
       svelte: 5.56.10
 
@@ -2212,11 +2237,20 @@ packages:
   '@tursodatabase/database-common@0.7.2':
     resolution: {integrity: sha512-c4uWaA5m7nyDemUrjvX6lQQ89cBxv1jCv7nmwq5JoagyXgbMxDeBfLcY7N5kn0oEcnD0Y+cf09S0wKEXKFKbfg==}
 
+  '@tursodatabase/database-common@0.8.4':
+    resolution: {integrity: sha512-7GguqHmnZjnEzflnstsyT9boWOEi3huyeFusBS/xHnQ6OV1kYyA6ONamL9Xqsz9qQlNO9WaMmtxMiYvMiLoqeA==}
+
   '@tursodatabase/database-wasm-common@0.7.2':
     resolution: {integrity: sha512-6i4zEHg3DoqUtI48sunSHKVg+TgkubQwrl3MQWjnVGCbidjCg/ULd+6n9qaebHYbTh/p3Sm9OssctbdW1wEigg==}
 
+  '@tursodatabase/database-wasm-common@0.8.4':
+    resolution: {integrity: sha512-NrKq97BzB8oR6/HHGALy4Copspq1fU2LaZEe5upA9V5dhud73A3tV3p4Kv+oIKBeVL22N+DLfmfdFeGvns/WHg==}
+
   '@tursodatabase/database-wasm@0.7.2':
     resolution: {integrity: sha512-UuHXSplzHUEJSk14mUSfYmSImUJ1S1+Q5vOBvqXJTiO6NgiG7zw2NlIoMOPm4PtXqEkkafX7LybWKdbDkddcew==}
+
+  '@tursodatabase/database-wasm@0.8.4':
+    resolution: {integrity: sha512-CEKddmuTWGvmNwNVfzYNzPzIV+dRQsYxGuAp+lnQ5PeVbBSP7SDEphpZrZJIBcrj6j6DSoL4azMB31jzIuXOeA==}
 
   '@tybys/wasm-util@0.10.3':
     resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
@@ -5625,6 +5659,71 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
+  '@lapis-notes/api@0.12.0(5044d046a2a4139f44db36d8127fb750)':
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.1
+      '@codemirror/lang-markdown': 6.5.2
+      '@codemirror/lang-yaml': 6.1.3
+      '@codemirror/language': 6.13.1
+      '@codemirror/language-data': 6.5.2
+      '@codemirror/legacy-modes': 6.5.5
+      '@codemirror/lint': 6.9.7
+      '@codemirror/search': 6.7.2
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@dnd-kit/dom': 0.4.0
+      '@dnd-kit/svelte': 0.4.0(svelte@5.56.10)
+      '@huggingface/transformers': 4.3.2(@types/node@24.19.2)
+      '@iconify-json/lucide': 1.2.154
+      '@iconify/types': 2.0.0
+      '@iconify/utils': 2.3.0
+      '@lapis-notes/ui': 0.2.8(@internationalized/date@3.12.4)(@lapismd/design-core@0.13.7(svelte@5.56.10)(tailwindcss@4.3.5))(svelte@5.56.10)
+      '@lapismd/ai-host': 0.3.0(zod@4.6.7)
+      '@lapismd/design-core': 0.13.7(svelte@5.56.10)(tailwindcss@4.3.5)
+      '@lapismd/mira': 0.2.0(@codemirror/autocomplete@6.20.4)(@codemirror/commands@6.11.1)(@codemirror/lang-markdown@6.5.2)(@codemirror/lang-yaml@6.1.3)(@codemirror/language-data@6.5.2)(@codemirror/language@6.13.1)(@codemirror/legacy-modes@6.5.5)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)(@internationalized/date@3.12.4)(@lezer/common@1.5.5)(@lezer/highlight@1.2.5)(@lezer/markdown@1.8.1)(svelte@5.56.10)(tailwindcss@4.3.5)
+      '@lezer/common': 1.5.5
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.12
+      '@lezer/markdown': 1.8.1
+      '@lucide/svelte': 0.523.0(svelte@5.56.10)
+      '@noble/ciphers': 2.4.0
+      '@noble/hashes': 2.4.0
+      '@replit/codemirror-indentation-markers': 6.5.3(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)
+      '@tanstack/svelte-virtual': 3.13.52(svelte@5.56.10)
+      '@tanstack/virtual-core': 3.19.11
+      '@tursodatabase/database-wasm': 0.8.4
+      '@types/lodash-es': 4.17.12
+      bits-ui: 2.20.2(patch_hash=debd3bc7d43917f0967f0cc1e212fc5c7721c751d3b92bf8f31030d1c96289ad)(@internationalized/date@3.12.4)(svelte@5.56.10)
+      clsx: 2.1.1
+      eventemitter3: 5.0.4
+      fflate: 0.8.3
+      i18next: 26.7.2(typescript@5.9.3)
+      lodash-es: 4.18.1
+      lucide-static: 0.503.0
+      lucide-svelte: 0.487.0(svelte@5.56.10)
+      luxon: 3.7.2
+      minimatch: 11.0.10
+      nostr-tools: 2.25.2(typescript@5.9.3)
+      svelte: 5.56.10
+      svelte-sonner: 1.2.1(svelte@5.56.10)
+      tailwind-merge: 2.6.1
+      tailwind-variants: 0.3.1(tailwindcss@4.3.5)
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@cfworker/json-schema'
+      - '@internationalized/date'
+      - '@sveltejs/kit'
+      - '@types/node'
+      - bare-abort-controller
+      - bare-buffer
+      - bufferutil
+      - react-native-b4a
+      - supports-color
+      - tailwindcss
+      - typescript
+      - utf-8-validate
+
   '@lapis-notes/api@0.6.15(5044d046a2a4139f44db36d8127fb750)':
     dependencies:
       '@codemirror/autocomplete': 6.20.4
@@ -5690,9 +5789,9 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@lapis-notes/file-explorer@0.2.8(eb3c322b9b10d09df4b43c4587e21acb)':
+  '@lapis-notes/file-explorer@0.2.14(eb3c322b9b10d09df4b43c4587e21acb)':
     dependencies:
-      '@lapis-notes/api': 0.6.15(5044d046a2a4139f44db36d8127fb750)
+      '@lapis-notes/api': 0.12.0(5044d046a2a4139f44db36d8127fb750)
       '@lapismd/design-core': 0.13.7(svelte@5.56.10)(tailwindcss@4.3.5)
       svelte: 5.56.10
     transitivePeerDependencies:
@@ -6890,7 +6989,15 @@ snapshots:
 
   '@tursodatabase/database-common@0.7.2': {}
 
+  '@tursodatabase/database-common@0.8.4': {}
+
   '@tursodatabase/database-wasm-common@0.7.2':
+    dependencies:
+      '@emnapi/core': 1.8.1
+      '@emnapi/runtime': 1.8.1
+      '@napi-rs/wasm-runtime': 1.0.7
+
+  '@tursodatabase/database-wasm-common@0.8.4':
     dependencies:
       '@emnapi/core': 1.8.1
       '@emnapi/runtime': 1.8.1
@@ -6900,6 +7007,11 @@ snapshots:
     dependencies:
       '@tursodatabase/database-common': 0.7.2
       '@tursodatabase/database-wasm-common': 0.7.2
+
+  '@tursodatabase/database-wasm@0.8.4':
+    dependencies:
+      '@tursodatabase/database-common': 0.8.4
+      '@tursodatabase/database-wasm-common': 0.8.4
 
   '@tybys/wasm-util@0.10.3':
     dependencies:
