@@ -4485,7 +4485,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-core"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=8b11f9d80000c021ee4eea5c27b610385aff428e#8b11f9d80000c021ee4eea5c27b610385aff428e"
+source = "git+https://github.com/lapismd/lapis-server?rev=1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94#1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4543,7 +4543,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-protocol"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=8b11f9d80000c021ee4eea5c27b610385aff428e#8b11f9d80000c021ee4eea5c27b610385aff428e"
+source = "git+https://github.com/lapismd/lapis-server?rev=1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94#1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94"
 dependencies = [
  "indexmap",
  "inventory",
@@ -4569,7 +4569,7 @@ dependencies = [
 [[package]]
 name = "lapis-plugin-jobs"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=8b11f9d80000c021ee4eea5c27b610385aff428e#8b11f9d80000c021ee4eea5c27b610385aff428e"
+source = "git+https://github.com/lapismd/lapis-server?rev=1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94#1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94"
 dependencies = [
  "chrono",
  "chrono-tz",
@@ -4650,7 +4650,7 @@ dependencies = [
 [[package]]
 name = "lapis-terminal-rex"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/terminal-host?rev=1546cb21628fa2c026f92b8a8763c8838ce7b28f#1546cb21628fa2c026f92b8a8763c8838ce7b28f"
+source = "git+https://github.com/lapismd/terminal-host?rev=37c95a1383e8ac3103824a615241b5006679e2cb#37c95a1383e8ac3103824a615241b5006679e2cb"
 dependencies = [
  "lapis-terminal-service",
  "libc",
@@ -4663,7 +4663,7 @@ dependencies = [
 [[package]]
 name = "lapis-terminal-service"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/terminal-host?rev=1546cb21628fa2c026f92b8a8763c8838ce7b28f#1546cb21628fa2c026f92b8a8763c8838ce7b28f"
+source = "git+https://github.com/lapismd/terminal-host?rev=37c95a1383e8ac3103824a615241b5006679e2cb#37c95a1383e8ac3103824a615241b5006679e2cb"
 dependencies = [
  "libc",
  "portable-pty",
@@ -4674,7 +4674,7 @@ dependencies = [
 [[package]]
 name = "lapis-workflow-core"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=8b11f9d80000c021ee4eea5c27b610385aff428e#8b11f9d80000c021ee4eea5c27b610385aff428e"
+source = "git+https://github.com/lapismd/lapis-server?rev=1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94#1c10ada2d13faaadc7fc3f8d89f9e3edf572bc94"
 dependencies = [
  "async-trait",
  "chrono",
