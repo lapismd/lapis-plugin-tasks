@@ -399,6 +399,6 @@ Native Task editing handoff follows [LN-TASK-097](runtime/native-coordination.md
 
 The native Tasks operation adapter and its Desktop host use the same pinned
 Core and Protocol instances. The adapter pins the merged Server revision
-`2329b0bf6e50372817e58b6953fbcc2b42e31b1c`, the Server main revision that
+`5f03cec02751fdee51f9221f7dc96735e35abf35`, the Server main revision that
 Desktop compiles for every native crate, including the shared Rex service in
 Core. Shared Core owns installation admission and conditional write checks.
