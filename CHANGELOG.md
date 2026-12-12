@@ -1,5 +1,11 @@
 # @lapis-notes/lapis-plugin-tasks
 
+## 0.4.1
+
+### Patch Changes
+
+- d854f51: Package the Tasks agent skill for discovery and installation from the enabled vault plugin.
+
 ## 0.4.0
 
 ### Minor Changes
