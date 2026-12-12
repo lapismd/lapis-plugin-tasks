@@ -8,8 +8,8 @@ publish = false
 [workspace]
 
 [dependencies]
-lapis-app-core = { git = "https://github.com/lapismd/lapis-server", rev = "2329b0bf6e50372817e58b6953fbcc2b42e31b1c" }
-lapis-app-protocol = { git = "https://github.com/lapismd/lapis-server", rev = "2329b0bf6e50372817e58b6953fbcc2b42e31b1c" }
+lapis-app-core = { git = "https://github.com/lapismd/lapis-server", rev = "5f03cec02751fdee51f9221f7dc96735e35abf35" }
+lapis-app-protocol = { git = "https://github.com/lapismd/lapis-server", rev = "5f03cec02751fdee51f9221f7dc96735e35abf35" }
 lapis-task-services = { path = "../lapis-task-services" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
