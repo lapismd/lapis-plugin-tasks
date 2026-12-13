@@ -172,7 +172,7 @@
             "expected_version": {
               "type": "string",
               "required": true,
-              "description": "Version returned by tasks.get, for example ${{ steps.<id>.output.version }}."
+              "description": "Version returned by tasks.get, for example ${{ steps.<id>.output.snapshot.version }}."
             },
             "at": {
               "type": "string",
@@ -204,7 +204,7 @@
             "expected_version": {
               "type": "string",
               "required": true,
-              "description": "Version returned by tasks.get, for example ${{ steps.<id>.output.version }}."
+              "description": "Version returned by tasks.get, for example ${{ steps.<id>.output.snapshot.version }}."
             },
             "at": {
               "type": "string",
