@@ -16,6 +16,11 @@ interface Descriptor {
     properties: Record<string, { type: string | string[] }>;
     required?: string[];
   };
+  output_schema?: SchemaNode;
+}
+
+interface SchemaNode {
+  properties?: Record<string, SchemaNode>;
 }
 
 const manifest = read("manifest.json");
@@ -121,6 +126,25 @@ describe("Tasks workflow actions against the descriptor snapshot (LN-TASK-108)",
       const input = actions.find((a) => a.id === id)?.input ?? {};
       for (const name of ["path", "expected_version", "at", "localDate"])
         expect(input[name]?.required, `${id}.${name}`).toBe(true);
+    }
+  });
+
+  it("names only step output paths that tasks.get actually returns (LN-TASK-109)", () => {
+    const output = descriptors.find((d) => d.id === "get")?.output_schema;
+    const references = actions.flatMap((action) =>
+      Object.values(action.input ?? {}).flatMap((field) => {
+        const text = (field as { description?: string }).description ?? "";
+        return [...text.matchAll(/steps\.<id>\.output\.([A-Za-z0-9_.]+)/g)].map(
+          (match) => match[1].replace(/\.$/, ""),
+        );
+      }),
+    );
+    expect(references.length).toBeGreaterThan(0);
+    for (const path of references) {
+      let node: SchemaNode | undefined = output;
+      for (const key of path.split("."))
+        node = node?.properties?.[key];
+      expect(node, `steps.<id>.output.${path}`).toBeDefined();
     }
   });
 });
