@@ -1,5 +1,11 @@
 # @lapis-notes/lapis-plugin-tasks
 
+## 0.5.0
+
+### Minor Changes
+
+- 14378f8: Declare `workflowActions` in the manifest so workflows can run `tasks.get`, `tasks.list`, `tasks.complete` and `tasks.skip` as `plugin-action` steps through the Server's native Tasks operations.
+
 ## 0.4.1
 
 ### Patch Changes
