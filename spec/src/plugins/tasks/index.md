@@ -21,6 +21,11 @@ The optional native operation declarations follow
 from the compiled provider and shipped as package metadata; the existing Tasks
 workspace UI remains an observer of native services when selected.
 
+The manifest also declares `workflowActions` for `tasks.get`, `tasks.list`,
+`tasks.complete` and `tasks.skip`, as in
+[LN-TASK-107 and LN-TASK-108](runtime/native-transformations.md). They add no
+runtime code; the Server runs them against the native operations above.
+
 Catalog development uses registry Visual Delta `0.1.5`; the addon stays outside
 the published plugin runtime and does not alter Tasks host contracts.
 

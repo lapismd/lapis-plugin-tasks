@@ -124,6 +124,101 @@
           "version": 1
         }
       ],
+      "workflowActions": [
+        {
+          "id": "tasks.get",
+          "operation": "get",
+          "title": "Get Task",
+          "description": "Read a saved Task and its current version.",
+          "input": {
+            "path": {
+              "type": "string",
+              "required": true,
+              "description": "Vault-relative saved Task path."
+            }
+          }
+        },
+        {
+          "id": "tasks.list",
+          "operation": "list",
+          "title": "List Tasks",
+          "description": "List saved Tasks from the projection, optionally for one view.",
+          "input": {
+            "view": {
+              "type": "string",
+              "description": "Named view to list."
+            },
+            "today": {
+              "type": "string",
+              "description": "Local date, YYYY-MM-DD, used as today."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Most Tasks to return, 1 to 100."
+            }
+          }
+        },
+        {
+          "id": "tasks.complete",
+          "operation": "complete",
+          "title": "Complete Task",
+          "description": "Complete a saved Task at the version read earlier in the run.",
+          "input": {
+            "path": {
+              "type": "string",
+              "required": true,
+              "description": "Vault-relative saved Task path."
+            },
+            "expected_version": {
+              "type": "string",
+              "required": true,
+              "description": "Version returned by tasks.get, for example ${{ steps.<id>.output.version }}."
+            },
+            "at": {
+              "type": "string",
+              "required": true,
+              "description": "Action time as an RFC 3339 UTC string, for example ${{ run.started_at }}."
+            },
+            "localDate": {
+              "type": "string",
+              "required": true,
+              "description": "Local calendar date as YYYY-MM-DD, for example ${{ run.local_date }}."
+            },
+            "trackedValue": {
+              "type": "number",
+              "description": "Tracked value to record, when the Task tracks one."
+            }
+          }
+        },
+        {
+          "id": "tasks.skip",
+          "operation": "skip",
+          "title": "Skip Task",
+          "description": "Skip a saved Task occurrence at the version read earlier in the run.",
+          "input": {
+            "path": {
+              "type": "string",
+              "required": true,
+              "description": "Vault-relative saved Task path."
+            },
+            "expected_version": {
+              "type": "string",
+              "required": true,
+              "description": "Version returned by tasks.get, for example ${{ steps.<id>.output.version }}."
+            },
+            "at": {
+              "type": "string",
+              "required": true,
+              "description": "Action time as an RFC 3339 UTC string, for example ${{ run.started_at }}."
+            },
+            "localDate": {
+              "type": "string",
+              "required": true,
+              "description": "Local calendar date as YYYY-MM-DD, for example ${{ run.local_date }}."
+            }
+          }
+        }
+      ],
       "backgroundJobs": [
         {
           "id": "overdue-digest",
